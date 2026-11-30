@@ -15,6 +15,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  function isExternal(url) { return /^https?:/i.test(String(url || "")); }
   function el(html) {
     var t = document.createElement("template");
     t.innerHTML = html.trim();
@@ -85,8 +86,9 @@
           "<p>" + esc(p.description) + "</p>" +
           '<div class="tags">' + p.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
           '<div class="card-foot">' +
-            '<a class="chip-link" href="' + esc(p.repo) + '" target="_blank" rel="noopener">Source ' + I.ext + "</a>" +
-            (p.demo ? '<a class="chip-link" href="' + esc(p.demo) + '" target="_blank" rel="noopener">' + esc(p.demoLabel || "Live") + " " + I.ext + "</a>" : "") +
+            (p.demo
+              ? '<a class="chip-link live" href="' + esc(p.demo) + '"' + (isExternal(p.demo) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(p.demoLabel || "Live site") + " " + I.ext + "</a>"
+              : '<a class="chip-link" href="' + esc(p.repo) + '" target="_blank" rel="noopener">Source code ' + I.ext + "</a>") +
           "</div>" +
         "</div>" +
       "</article>"
@@ -261,8 +263,8 @@
       '<div class="grid" style="gap:16px">' + D.apps.map(appCard).join("") + "</div>" +
       '<section class="section" style="margin-top:34px">' +
         '<div class="reveal" style="padding:22px;border-radius:20px;border:1px dashed var(--border);background:var(--surface)">' +
-          '<h3 class="h3" style="margin-bottom:6px">Installing MaxMusic</h3>' +
-          '<p class="muted" style="margin:0;font-size:13px">Download the APK above, then open it on Android and allow installs from your browser if asked. It is an Android-only build — on iPhone, open the web version in Safari and use <em>Add to Home Screen</em>.</p>' +
+          '<h3 class="h3" style="margin-bottom:6px">Installing the apps</h3>' +
+          '<p class="muted" style="margin:0;font-size:13px">Tap <strong>Download APK</strong>, then open the file on Android and allow installs from your browser when asked. Both builds are Android-only — on iPhone, use the web version in Safari with <em>Add to Home Screen</em>.</p>' +
         "</div>" +
       "</section>"
     );

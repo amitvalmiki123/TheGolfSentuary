@@ -57,6 +57,8 @@ window.MAX_DATA = {
     },
   ],
 
+  // Each project may carry a `demo` URL. When present, the card links to the
+  // LIVE site/app instead of the source code (this is what visitors click).
   projects: [
     {
       title: "MaxMusic — Android music app",
@@ -156,6 +158,8 @@ window.MAX_DATA = {
       description:
         "A browser toy that turns pointer and motion input into a glowing pen — a small JavaScript experiment in canvas and animation.",
       tags: ["JavaScript", "Canvas", "Experiment"],
+      demo: "demos/air-pen/",
+      demoLabel: "Try it live",
       repo: "https://github.com/amitvalmiki123/air-pen",
       initials: "AP",
     },
@@ -256,7 +260,7 @@ window.MAX_DATA = {
       name: "Max-BTGamepad",
       slug: "btgamepad",
       tagline: "Pair a Bluetooth controller and watch every button press in the browser.",
-      meta: "Web app · HTML + JavaScript · Gamepad API",
+      meta: "Android APK · 26 MB · v1.0.1",
       icon: null,
       description:
         "A lightweight controller test bench that runs entirely in the browser. Connect a Bluetooth gamepad, see live button and axis state, and confirm mapping before you ship a game or an emulator build.",
@@ -267,6 +271,8 @@ window.MAX_DATA = {
         "No install, no dependencies",
       ],
       links: {
+        apk: "https://github.com/amitvalmiki123/Max-BTGampad-/releases/download/v1.0.1/GamePadPro-v1.0.1.apk",
+        web: "https://github.com/amitvalmiki123/Max-BTGampad-/releases/tag/v1.0.1",
         repo: "https://github.com/amitvalmiki123/Max-BTGampad-",
       },
     },

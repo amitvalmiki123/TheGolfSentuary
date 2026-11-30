@@ -100,8 +100,8 @@
       ? '<div class="app-icon"><img src="' + esc(a.icon) + '" alt="' + esc(a.name) + ' icon" loading="lazy" /></div>'
       : '<div class="app-icon letter">' + esc(a.name.slice(0, 2).toUpperCase()) + "</div>";
     var actions = [];
-    if (a.links.apk) actions.push('<a class="btn btn-primary sm" href="' + esc(a.links.apk) + '" target="_blank" rel="noopener">' + I.download + " Download APK</a>");
-    if (a.links.web) actions.push('<a class="btn sm" href="' + esc(a.links.web) + '" target="_blank" rel="noopener">Release notes</a>');
+    if (a.links.apk) actions.push('<a class="btn btn-primary sm" href="' + esc(a.links.apk) + '" target="_blank" rel="noopener" download>' + I.download + " " + esc(a.links.apkLabel || "Download APK") + "</a>");
+    if (a.links.web) actions.push('<a class="btn sm" href="' + esc(a.links.web) + '" target="_blank" rel="noopener">' + esc(a.links.webLabel || "Release notes") + "</a>");
     if (a.links.repo) actions.push('<a class="btn sm" href="' + esc(a.links.repo) + '" target="_blank" rel="noopener">' + I.github + " Source</a>");
     return (
       '<article class="app-card reveal" style="--i:' + i + '">' +
@@ -147,15 +147,19 @@
           "</div>" +
         "</div>" +
         '<div class="hero-visual">' +
-          '<div class="orb"><div class="orb-inner">' +
-            '<span class="mono">Hello, I am</span>' +
-            "<strong>" + esc(D.profile.alias) + "</strong>" +
-            "<em>" + esc(D.profile.role) + "</em>" +
-          "</div></div>" +
-          '<span class="orbit-chip c1"><i></i>React</span>' +
-          '<span class="orbit-chip c2"><i></i>WordPress</span>' +
-          '<span class="orbit-chip c3"><i></i>Shopify</span>' +
-          '<span class="orbit-chip c4"><i></i>Android</span>' +
+          '<div class="orb">' +
+            (D.profile.avatar
+              ? '<div class="orb-photo"><img src="' + esc(D.profile.avatar) + '" alt="' + esc(D.profile.name) + '" /></div>'
+              : '<div class="orb-inner">' +
+                  '<span class="mono">Hello, I am</span>' +
+                  "<strong>" + esc(D.profile.alias) + "</strong>" +
+                  "<em>" + esc(D.profile.role) + "</em>" +
+                "</div>") +
+          "</div>" +
+          '<span class="orbit-chip c1"><i></i>WordPress</span>' +
+          '<span class="orbit-chip c2"><i></i>Shopify</span>' +
+          '<span class="orbit-chip c3"><i></i>AI Skilled</span>' +
+          '<span class="orbit-chip c4"><i></i>Code with AI</span>' +
         "</div>" +
       "</section>" +
 
@@ -312,7 +316,9 @@
           '<a class="btn" href="' + esc(D.profile.github) + '" target="_blank" rel="noopener">' + I.github + " GitHub</a></div>" +
         "</div>" +
         '<aside class="profile-card reveal">' +
-          '<div class="monogram"><span>AV</span></div>' +
+          (D.profile.avatar
+            ? '<div class="monogram photo"><img src="' + esc(D.profile.avatar) + '" alt="' + esc(D.profile.name) + '" /></div>'
+            : '<div class="monogram"><span>AV</span></div>') +
           "<dl>" +
             "<div><dt>Name</dt><dd>" + esc(D.profile.name) + " · “" + esc(D.profile.alias) + "”</dd></div>" +
             "<div><dt>Role</dt><dd>" + esc(D.profile.role) + "</dd></div>" +
@@ -614,9 +620,12 @@
     D.projects.forEach(function (p) {
       items.push({
         label: p.title,
-        hint: (CATS[p.category] ? CATS[p.category].label : "Project") + " · open source",
+        hint: (CATS[p.category] ? CATS[p.category].label : "Project") + (p.demo ? " · live" : " · source"),
         icon: "layers",
-        action: function () { window.open(p.repo, "_blank", "noopener"); },
+        action: function () {
+          var target = p.demo || p.repo;
+          if (target) window.open(target, "_blank", "noopener");
+        },
       });
     });
     D.apps.forEach(function (a) {

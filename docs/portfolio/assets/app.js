@@ -159,7 +159,7 @@
 
       '<section class="stats">' +
         D.stats.map(function (s, i) {
-          return '<div class="stat reveal" style="--i:' + i + '"><b data-count="' + s.value + '" data-suffix="' + esc(s.suffix) + '">0</b><span>' + esc(s.label) + "</span></div>";
+          return '<div class="stat reveal" style="--i:' + i + '"><b data-count="' + s.value + '" data-suffix="' + esc(s.suffix) + '">' + s.value + esc(s.suffix) + '</b><span>' + esc(s.label) + "</span></div>";
         }).join("") +
       "</section>" +
 
@@ -393,20 +393,35 @@
   }
 
   function animateCounters() {
+    // The markup already contains the final number, so search engines, link
+    // previews and no-JS readers never see a half-counted value. The count-up
+    // only runs when the card is actually on screen.
     view.querySelectorAll("[data-count]").forEach(function (node) {
       var target = Number(node.getAttribute("data-count")) || 0;
       var suffix = node.getAttribute("data-suffix") || "";
-      var reduce = mq("(prefers-reduced-motion: reduce)");
-      if (reduce) { node.textContent = target + suffix; return; }
-      var start = performance.now();
-      var dur = 1100;
-      function tick(now) {
-        var t = Math.min(1, (now - start) / dur);
-        var eased = 1 - Math.pow(1 - t, 3);
-        node.textContent = Math.round(target * eased) + suffix;
-        if (t < 1) requestAnimationFrame(tick);
+      if (mq("(prefers-reduced-motion: reduce)")) { node.textContent = target + suffix; return; }
+
+      function run() {
+        var start = performance.now();
+        var dur = 950;
+        node.textContent = "0" + suffix;
+        function tick(now) {
+          var t = Math.min(1, (now - start) / dur);
+          var eased = 1 - Math.pow(1 - t, 3);
+          node.textContent = Math.round(target * eased) + suffix;
+          if (t < 1) requestAnimationFrame(tick);
+          else node.textContent = target + suffix;
+        }
+        requestAnimationFrame(tick);
       }
-      requestAnimationFrame(tick);
+
+      if (!("IntersectionObserver" in window)) { node.textContent = target + suffix; return; }
+      var once = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { once.disconnect(); run(); }
+        });
+      }, { threshold: 0.5 });
+      once.observe(node);
     });
   }
 

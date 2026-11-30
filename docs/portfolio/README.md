@@ -49,6 +49,8 @@ Everything you see comes from **`assets/data.js`**:
 - `projects` — every project card (title, category, description, tags, repo link, optional demo)
   - **`demo`** — the LIVE url of the project. When set, the card links to the live site
     instead of the source code. Relative paths work too (see `demos/` below).
+  - **`demoPass`** — optional store-preview password. Renders a small locked chip on the
+    card; clicking it copies the password to the clipboard.
 - `apps` — app cards with icon, features and links
 - `skills` — groups, levels, scores (bar width), chips
 - `timeline` — about-page milestones

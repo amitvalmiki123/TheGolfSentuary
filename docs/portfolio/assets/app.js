@@ -85,6 +85,9 @@
           '<h3 class="h3">' + esc(p.title) + "</h3>" +
           "<p>" + esc(p.description) + "</p>" +
           '<div class="tags">' + p.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
+          (p.demoPass
+            ? '<button type="button" class="demo-note" data-copy="' + esc(p.demoPass) + '" title="Click to copy the password">🔒 Store preview password: <code>' + esc(p.demoPass) + "</code> <span>copy</span></button>"
+            : "") +
           '<div class="card-foot">' +
             (p.demo
               ? '<a class="chip-link live" href="' + esc(p.demo) + '"' + (isExternal(p.demo) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(p.demoLabel || "Live site") + " " + I.ext + "</a>"
@@ -704,6 +707,19 @@
     });
   }
 
+  function initCopyNotes() {
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".demo-note[data-copy]") : null;
+      if (!btn) return;
+      var text = btn.getAttribute("data-copy") || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { toast("Password copied"); }, function () { toast(text); });
+      } else {
+        toast(text);
+      }
+    });
+  }
+
   /* -------------------------------- boot ------------------------------- */
   renderNav();
   initTheme();
@@ -711,6 +727,7 @@
   initSpotlight();
   initScrollMeter();
   initPalette();
+  initCopyNotes();
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
   render();

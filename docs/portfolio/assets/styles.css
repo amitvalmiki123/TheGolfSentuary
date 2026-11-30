@@ -420,6 +420,15 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -.03em; margi
 .chip-link { font-size: 11.5px; font-weight: 600; color: var(--text); display: inline-flex; align-items: center; gap: 5px; opacity: .85; }
 .chip-link:hover { opacity: 1; color: var(--c2); }
 .chip-link.live { opacity: 1; color: var(--c2); }
+.demo-note {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  margin: 2px 0 0; padding: 4px 9px; border-radius: 8px; border: 1px dashed var(--border);
+  font-size: 11px; color: var(--muted); background: var(--surface); cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.demo-note:hover { border-color: var(--c2); color: var(--text); }
+.demo-note code { font-family: var(--font-mono); font-size: 11px; color: var(--text); background: var(--surface-2); padding: 1px 5px; border-radius: 5px; }
+.demo-note span { font-size: 10px; opacity: .6; }
 .chip-link.live:hover { color: var(--c3); }
 
 /* accent variants */

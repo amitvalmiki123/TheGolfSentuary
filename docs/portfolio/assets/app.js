@@ -16,6 +16,10 @@
     });
   }
   function isExternal(url) { return /^https?:/i.test(String(url || "")); }
+  function appLink(slug, key) {
+    var app = D.apps.filter(function (a) { return a.slug === slug; })[0];
+    return (app && app.links && app.links[key]) || "";
+  }
   function el(html) {
     var t = document.createElement("template");
     t.innerHTML = html.trim();
@@ -178,7 +182,10 @@
         '<div class="reveal" style="padding:20px;border:1px solid var(--border);border-radius:18px;background:var(--surface);display:flex;gap:16px;align-items:center;flex-wrap:wrap">' +
           '<div class="app-icon" style="width:64px;height:64px;border-radius:18px"><img src="assets/img/maxmusic-192.png" alt="MaxMusic icon" loading="lazy" /></div>' +
           '<div style="flex:1;min-width:200px"><p style="margin:0;color:var(--muted);font-size:13.4px">' + D.now.text + "</p></div>" +
-          '<a class="btn btn-primary sm" href="https://github.com/amitvalmiki123/TheGolfSentuary/releases/latest" target="_blank" rel="noopener">' + I.download + " Download</a>" +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+            '<a class="btn btn-primary sm" href="' + esc(appLink("maxmusic", "apk")) + '" target="_blank" rel="noopener" download>' + I.download + " Download APK</a>" +
+            '<a class="btn sm" href="' + esc(appLink("maxmusic", "web")) + '" target="_blank" rel="noopener">Open on PC</a>' +
+          "</div>" +
         "</div>" +
       "</section>" +
 

@@ -11,9 +11,9 @@ window.MAX_DATA = {
     location: "Jaipur, Rajasthan, India",
     email: "amitvalmiki502@gmail.com",
     github: "https://github.com/amitvalmiki123",
-    // Drop your photo at assets/img/pfp.jpg and set this to "assets/img/pfp.jpg".
-    // While it is empty the site shows the gradient monogram instead.
-    avatar: "",
+    // Profile photo shown in the hero orb + the about card.
+    // Set to "" to fall back to the gradient monogram.
+    avatar: "assets/img/pfp.jpg",
     availability: "Open for freelance work",
     responseTime: "Usually replies within 24 hours",
     tagline:

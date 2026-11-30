@@ -14,6 +14,9 @@ window.MAX_DATA = {
     // Profile photo shown in the hero orb + the about card.
     // Set to "" to fall back to the gradient monogram.
     avatar: "assets/img/pfp.jpg",
+    // Hero orb slider — add as many images as you like. One image = static,
+    // two or more = auto-rotating slider with dots.
+    photos: ["assets/img/pfp.jpg", "assets/img/pfp-2.png"],
     availability: "Open for freelance work",
     responseTime: "Usually replies within 24 hours",
     tagline:

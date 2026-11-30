@@ -16,6 +16,37 @@
     });
   }
   function isExternal(url) { return /^https?:/i.test(String(url || "")); }
+  var heroTimer = null;
+
+  function heroPhotos() {
+    var p = D.profile;
+    var list = (p.photos && p.photos.length) ? p.photos : (p.avatar ? [p.avatar] : []);
+    return list.filter(Boolean);
+  }
+
+  function orbMedia() {
+    var photos = heroPhotos();
+    if (!photos.length) {
+      return '<div class="orb-inner">' +
+        '<span class="mono">Hello, I am</span>' +
+        "<strong>" + esc(D.profile.alias) + "</strong>" +
+        "<em>" + esc(D.profile.role) + "</em>" +
+      "</div>";
+    }
+    var slides = photos.map(function (src, i) {
+      return '<img class="orb-slide' + (i === 0 ? " is-active" : "") + '" src="' + esc(src) + '"' +
+        ' alt="' + esc(D.profile.name) + (photos.length > 1 ? " — photo " + (i + 1) : "") + '"' +
+        ' loading="' + (i === 0 ? "eager" : "lazy") + '" decoding="async" />';
+    }).join("");
+    var dots = photos.length > 1
+      ? '<div class="orb-dots">' + photos.map(function (_, i) {
+          return '<button type="button" class="orb-dot' + (i === 0 ? " is-active" : "") +
+            '" data-slide="' + i + '" aria-label="Show photo ' + (i + 1) + '"></button>';
+        }).join("") + "</div>"
+      : "";
+    return '<div class="orb-slider">' + slides + "</div>" + dots;
+  }
+
   function appLink(slug, key) {
     var app = D.apps.filter(function (a) { return a.slug === slug; })[0];
     return (app && app.links && app.links[key]) || "";
@@ -154,15 +185,7 @@
           "</div>" +
         "</div>" +
         '<div class="hero-visual">' +
-          '<div class="orb">' +
-            (D.profile.avatar
-              ? '<div class="orb-photo"><img src="' + esc(D.profile.avatar) + '" alt="' + esc(D.profile.name) + '" /></div>'
-              : '<div class="orb-inner">' +
-                  '<span class="mono">Hello, I am</span>' +
-                  "<strong>" + esc(D.profile.alias) + "</strong>" +
-                  "<em>" + esc(D.profile.role) + "</em>" +
-                "</div>") +
-          "</div>" +
+          '<div class="orb">' + orbMedia() + "</div>" +
           '<span class="orbit-chip c1"><i></i>WordPress</span>' +
           '<span class="orbit-chip c2"><i></i>Shopify</span>' +
           '<span class="orbit-chip c3"><i></i>AI Skilled</span>' +
@@ -443,6 +466,43 @@
     });
   }
 
+  function initHeroSlider() {
+    var slider = view.querySelector(".orb-slider");
+    if (!slider) return;
+    var slides = [].slice.call(slider.querySelectorAll(".orb-slide"));
+    if (slides.length < 2) return;
+    var dots = [].slice.call(view.querySelectorAll(".orb-dot"));
+    var index = 0;
+    var reduce = mq("(prefers-reduced-motion: reduce)");
+
+    function show(next) {
+      index = (next + slides.length) % slides.length;
+      slides.forEach(function (s, i) { s.classList.toggle("is-active", i === index); });
+      dots.forEach(function (d, i) { d.classList.toggle("is-active", i === index); });
+    }
+    function stop() { if (heroTimer) { clearInterval(heroTimer); heroTimer = null; } }
+    function start() {
+      stop();
+      if (reduce) return;
+      heroTimer = setInterval(function () { show(index + 1); }, 4200);
+    }
+
+    dots.forEach(function (d) {
+      d.addEventListener("click", function () {
+        show(Number(d.getAttribute("data-slide")) || 0);
+        start();
+      });
+    });
+    var host = view.querySelector(".hero-visual");
+    if (host) {
+      host.addEventListener("mouseenter", stop);
+      host.addEventListener("mouseleave", start);
+      host.addEventListener("focusin", stop);
+      host.addEventListener("focusout", start);
+    }
+    start();
+  }
+
   function animateBars() {
     view.querySelectorAll(".bar i[data-score]").forEach(function (bar) {
       var score = Number(bar.getAttribute("data-score")) || 0;
@@ -533,6 +593,7 @@
 
   function render() {
     var id = currentRoute();
+    if (heroTimer) { clearInterval(heroTimer); heroTimer = null; }
     view.innerHTML = pages[id]();
     view.classList.remove("enter");
     void view.offsetWidth;
@@ -541,6 +602,7 @@
     observeReveals();
     animateCounters();
     animateBars();
+    if (id === "home") initHeroSlider();
     if (id === "projects") wireProjects();
     if (id === "contact") wireContact();
     closeNav();

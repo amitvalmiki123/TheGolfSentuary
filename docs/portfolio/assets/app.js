@@ -15,6 +15,7 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  function isExternal(url) { return /^https?:/i.test(String(url || "")); }
   function el(html) {
     var t = document.createElement("template");
     t.innerHTML = html.trim();
@@ -84,9 +85,13 @@
           '<h3 class="h3">' + esc(p.title) + "</h3>" +
           "<p>" + esc(p.description) + "</p>" +
           '<div class="tags">' + p.tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" +
+          (p.demoPass
+            ? '<button type="button" class="demo-note" data-copy="' + esc(p.demoPass) + '" title="Click to copy the password">🔒 Store preview password: <code>' + esc(p.demoPass) + "</code> <span>copy</span></button>"
+            : "") +
           '<div class="card-foot">' +
-            '<a class="chip-link" href="' + esc(p.repo) + '" target="_blank" rel="noopener">Source ' + I.ext + "</a>" +
-            (p.demo ? '<a class="chip-link" href="' + esc(p.demo) + '" target="_blank" rel="noopener">' + esc(p.demoLabel || "Live") + " " + I.ext + "</a>" : "") +
+            (p.demo
+              ? '<a class="chip-link live" href="' + esc(p.demo) + '"' + (isExternal(p.demo) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(p.demoLabel || "Live site") + " " + I.ext + "</a>"
+              : '<a class="chip-link" href="' + esc(p.repo) + '" target="_blank" rel="noopener">Source code ' + I.ext + "</a>") +
           "</div>" +
         "</div>" +
       "</article>"
@@ -98,8 +103,8 @@
       ? '<div class="app-icon"><img src="' + esc(a.icon) + '" alt="' + esc(a.name) + ' icon" loading="lazy" /></div>'
       : '<div class="app-icon letter">' + esc(a.name.slice(0, 2).toUpperCase()) + "</div>";
     var actions = [];
-    if (a.links.apk) actions.push('<a class="btn btn-primary sm" href="' + esc(a.links.apk) + '" target="_blank" rel="noopener">' + I.download + " Download APK</a>");
-    if (a.links.web) actions.push('<a class="btn sm" href="' + esc(a.links.web) + '" target="_blank" rel="noopener">Release notes</a>');
+    if (a.links.apk) actions.push('<a class="btn btn-primary sm" href="' + esc(a.links.apk) + '" target="_blank" rel="noopener" download>' + I.download + " " + esc(a.links.apkLabel || "Download APK") + "</a>");
+    if (a.links.web) actions.push('<a class="btn sm" href="' + esc(a.links.web) + '" target="_blank" rel="noopener">' + esc(a.links.webLabel || "Release notes") + "</a>");
     if (a.links.repo) actions.push('<a class="btn sm" href="' + esc(a.links.repo) + '" target="_blank" rel="noopener">' + I.github + " Source</a>");
     return (
       '<article class="app-card reveal" style="--i:' + i + '">' +
@@ -145,15 +150,19 @@
           "</div>" +
         "</div>" +
         '<div class="hero-visual">' +
-          '<div class="orb"><div class="orb-inner">' +
-            '<span class="mono">Hello, I am</span>' +
-            "<strong>" + esc(D.profile.alias) + "</strong>" +
-            "<em>" + esc(D.profile.role) + "</em>" +
-          "</div></div>" +
-          '<span class="orbit-chip c1"><i></i>React</span>' +
-          '<span class="orbit-chip c2"><i></i>WordPress</span>' +
-          '<span class="orbit-chip c3"><i></i>Shopify</span>' +
-          '<span class="orbit-chip c4"><i></i>Android</span>' +
+          '<div class="orb">' +
+            (D.profile.avatar
+              ? '<div class="orb-photo"><img src="' + esc(D.profile.avatar) + '" alt="' + esc(D.profile.name) + '" /></div>'
+              : '<div class="orb-inner">' +
+                  '<span class="mono">Hello, I am</span>' +
+                  "<strong>" + esc(D.profile.alias) + "</strong>" +
+                  "<em>" + esc(D.profile.role) + "</em>" +
+                "</div>") +
+          "</div>" +
+          '<span class="orbit-chip c1"><i></i>WordPress</span>' +
+          '<span class="orbit-chip c2"><i></i>Shopify</span>' +
+          '<span class="orbit-chip c3"><i></i>AI Skilled</span>' +
+          '<span class="orbit-chip c4"><i></i>Code with AI</span>' +
         "</div>" +
       "</section>" +
 
@@ -261,8 +270,8 @@
       '<div class="grid" style="gap:16px">' + D.apps.map(appCard).join("") + "</div>" +
       '<section class="section" style="margin-top:34px">' +
         '<div class="reveal" style="padding:22px;border-radius:20px;border:1px dashed var(--border);background:var(--surface)">' +
-          '<h3 class="h3" style="margin-bottom:6px">Installing MaxMusic</h3>' +
-          '<p class="muted" style="margin:0;font-size:13px">Download the APK above, then open it on Android and allow installs from your browser if asked. It is an Android-only build — on iPhone, open the web version in Safari and use <em>Add to Home Screen</em>.</p>' +
+          '<h3 class="h3" style="margin-bottom:6px">Installing the apps</h3>' +
+          '<p class="muted" style="margin:0;font-size:13px">Tap <strong>Download APK</strong>, then open the file on Android and allow installs from your browser when asked. Both builds are Android-only — on iPhone, use the web version in Safari with <em>Add to Home Screen</em>.</p>' +
         "</div>" +
       "</section>"
     );
@@ -310,7 +319,9 @@
           '<a class="btn" href="' + esc(D.profile.github) + '" target="_blank" rel="noopener">' + I.github + " GitHub</a></div>" +
         "</div>" +
         '<aside class="profile-card reveal">' +
-          '<div class="monogram"><span>AV</span></div>' +
+          (D.profile.avatar
+            ? '<div class="monogram photo"><img src="' + esc(D.profile.avatar) + '" alt="' + esc(D.profile.name) + '" /></div>'
+            : '<div class="monogram"><span>AV</span></div>') +
           "<dl>" +
             "<div><dt>Name</dt><dd>" + esc(D.profile.name) + " · “" + esc(D.profile.alias) + "”</dd></div>" +
             "<div><dt>Role</dt><dd>" + esc(D.profile.role) + "</dd></div>" +
@@ -612,9 +623,12 @@
     D.projects.forEach(function (p) {
       items.push({
         label: p.title,
-        hint: (CATS[p.category] ? CATS[p.category].label : "Project") + " · open source",
+        hint: (CATS[p.category] ? CATS[p.category].label : "Project") + (p.demo ? " · live" : " · source"),
         icon: "layers",
-        action: function () { window.open(p.repo, "_blank", "noopener"); },
+        action: function () {
+          var target = p.demo || p.repo;
+          if (target) window.open(target, "_blank", "noopener");
+        },
       });
     });
     D.apps.forEach(function (a) {
@@ -693,6 +707,19 @@
     });
   }
 
+  function initCopyNotes() {
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".demo-note[data-copy]") : null;
+      if (!btn) return;
+      var text = btn.getAttribute("data-copy") || "";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { toast("Password copied"); }, function () { toast(text); });
+      } else {
+        toast(text);
+      }
+    });
+  }
+
   /* -------------------------------- boot ------------------------------- */
   renderNav();
   initTheme();
@@ -700,6 +727,7 @@
   initSpotlight();
   initScrollMeter();
   initPalette();
+  initCopyNotes();
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
   render();

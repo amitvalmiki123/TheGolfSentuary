@@ -47,6 +47,10 @@ Everything you see comes from **`assets/data.js`**:
 - `now` — the “Currently building …” card
 - `services` — the four service cards
 - `projects` — every project card (title, category, description, tags, repo link, optional demo)
+  - **`demo`** — the LIVE url of the project. When set, the card links to the live site
+    instead of the source code. Relative paths work too (see `demos/` below).
+  - **`demoPass`** — optional store-preview password. Renders a small locked chip on the
+    card; clicking it copies the password to the clipboard.
 - `apps` — app cards with icon, features and links
 - `skills` — groups, levels, scores (bar width), chips
 - `timeline` — about-page milestones
@@ -67,6 +71,7 @@ portfolio/
 │   ├── app.js          # router, views, animation, palette
 │   ├── styles.css      # design system + layout + responsive rules
 │   └── img/            # MaxMusic icons
+├── demos/              # static projects hosted as live demos (air-pen/…)
 └── README.md
 ```
 
@@ -92,6 +97,12 @@ git push -u origin main
 **Netlify:** drag the `portfolio` folder onto <https://app.netlify.com/drop>.
 
 ---
+
+## Live demo links
+
+Project cards show **“Try it live”** instead of source code when a `demo` URL exists.
+`demos/air-pen/` is a copy of the Air Pen project hosted on this same Pages site, so it
+needs no second deployment. For client sites, paste the real store/site URL in `data.js`.
 
 ## Things you may want to change
 

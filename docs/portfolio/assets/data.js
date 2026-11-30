@@ -11,6 +11,9 @@ window.MAX_DATA = {
     location: "Jaipur, Rajasthan, India",
     email: "amitvalmiki502@gmail.com",
     github: "https://github.com/amitvalmiki123",
+    // Profile photo shown in the hero orb + the about card.
+    // Set to "" to fall back to the gradient monogram.
+    avatar: "assets/img/pfp.jpg",
     availability: "Open for freelance work",
     responseTime: "Usually replies within 24 hours",
     tagline:
@@ -23,9 +26,9 @@ window.MAX_DATA = {
   },
 
   stats: [
-    { value: 15, suffix: "+", label: "Projects shipped" },
+    { value: 16, suffix: "+", label: "Projects shipped" },
     { value: 4, suffix: "", label: "Shopify builds" },
-    { value: 2, suffix: "", label: "WordPress sites" },
+    { value: 4, suffix: "", label: "WordPress sites" },
     { value: 2, suffix: "", label: "Android apps" },
   ],
 
@@ -57,6 +60,8 @@ window.MAX_DATA = {
     },
   ],
 
+  // Each project may carry a `demo` URL. When present, the card links to the
+  // LIVE site/app instead of the source code (this is what visitors click).
   projects: [
     {
       title: "MaxMusic — Android music app",
@@ -67,7 +72,7 @@ window.MAX_DATA = {
         "Full-length Hindi, Punjabi and Bollywood streaming with background playback, lock-screen controls, offline downloads and synced lyrics.",
       tags: ["React", "Capacitor", "Android", "Node.js"],
       repo: "https://github.com/amitvalmiki123/TheGolfSentuary",
-      demo: "https://github.com/amitvalmiki123/TheGolfSentuary/releases/latest",
+      demo: "https://github.com/amitvalmiki123/TheGolfSentuary/releases/download/v1.0.0-b133/MaxMusic.apk",
       demoLabel: "Download APK",
       initials: "MM",
     },
@@ -90,6 +95,8 @@ window.MAX_DATA = {
       description:
         "WordPress build for a golf club: custom content types, flexible page sections and a design that stays readable on the course.",
       tags: ["WordPress", "ACF", "PHP"],
+      demo: "https://thegolfsanctuary.com.au/",
+      demoLabel: "Visit site",
       repo: "https://github.com/amitvalmiki123/The-Golf-wordpress-website",
       initials: "GS",
     },
@@ -101,6 +108,8 @@ window.MAX_DATA = {
       description:
         "Business and trade-insights site on WordPress — templated article layouts, category structure and a clean reading experience.",
       tags: ["WordPress", "Theme", "SEO"],
+      demo: "https://globaltradeinsights.org/",
+      demoLabel: "Visit site",
       repo: "https://github.com/amitvalmiki123/Global-Trade-Insights-wordpress",
       initials: "GT",
     },
@@ -112,6 +121,9 @@ window.MAX_DATA = {
       description:
         "Wedding-gifting storefront designed and built in Shopify: custom sections, gift-friendly product pages and a mobile-first checkout flow.",
       tags: ["Shopify", "Liquid", "E-commerce"],
+      demo: "https://shadigifts-a2eifnfm.myshopify.com/",
+      demoLabel: "Visit store",
+      demoPass: "epeuto",
       repo: "https://github.com/amitvalmiki123/ShadiGifts-Shopify-store-HTML-design-",
       initials: "SG",
     },
@@ -123,6 +135,8 @@ window.MAX_DATA = {
       description:
         "A set of inner-page templates for a furniture store — collection grids, product detail, cart and content pages, all matching the brand.",
       tags: ["Shopify", "Liquid", "UI"],
+      demo: "https://furnisquare.com/",
+      demoLabel: "Visit store",
       repo: "https://github.com/amitvalmiki123/furnisquare-shopify-inner-pages-design-templates-",
       initials: "FS",
     },
@@ -134,6 +148,9 @@ window.MAX_DATA = {
       description:
         "Dawn-based Shopify theme customisation for a furniture brand — section rewrites, typography system and product storytelling blocks.",
       tags: ["Shopify", "Dawn", "CSS"],
+      demo: "https://dew-s-furnitures.myshopify.com/",
+      demoLabel: "Visit store",
+      demoPass: "baudow",
       repo: "https://github.com/amitvalmiki123/Dews-Furnitures-Dawn-based-Theme-Shopify",
       initials: "DF",
     },
@@ -145,8 +162,24 @@ window.MAX_DATA = {
       description:
         "Art-store theme work for RJ Arts: gallery-led product layout, artist story sections and a restrained, gallery-like aesthetic.",
       tags: ["Shopify", "Liquid", "HTML"],
+      demo: "https://rj-arts-bocseen6.myshopify.com/",
+      demoLabel: "Visit store",
+      demoPass: "nayghu",
       repo: "https://github.com/amitvalmiki123/RJ-Arts-Shopify-Theme",
       initials: "RJ",
+    },
+    {
+      title: "House of Chapman",
+      category: "wordpress",
+      accent: "wordpress",
+      year: "2026",
+      description:
+        "Australian client website — warm editorial layout, image-led sections and a WordPress build the owner can edit herself.",
+      tags: ["WordPress", "Client site", "CSS"],
+      demo: "https://houseofchapman.com.au/",
+      demoLabel: "Visit site",
+      repo: "",
+      initials: "HC",
     },
     {
       title: "Air Pen",
@@ -156,6 +189,8 @@ window.MAX_DATA = {
       description:
         "A browser toy that turns pointer and motion input into a glowing pen — a small JavaScript experiment in canvas and animation.",
       tags: ["JavaScript", "Canvas", "Experiment"],
+      demo: "demos/air-pen/",
+      demoLabel: "Try it live",
       repo: "https://github.com/amitvalmiki123/air-pen",
       initials: "AP",
     },
@@ -178,6 +213,8 @@ window.MAX_DATA = {
       description:
         "Image-led wedding and elopement landing page — large photography, quiet typography and a clear enquiry path.",
       tags: ["HTML", "CSS", "Landing page"],
+      demo: "https://elopingweddings.com.au/",
+      demoLabel: "Visit site",
       repo: "https://github.com/amitvalmiki123/Eloping-Wedding-Australia",
       initials: "EW",
     },
@@ -247,16 +284,18 @@ window.MAX_DATA = {
         "In-app APK updates",
       ],
       links: {
-        apk: "https://github.com/amitvalmiki123/TheGolfSentuary/releases/latest",
+        apk: "https://github.com/amitvalmiki123/TheGolfSentuary/releases/download/v1.0.0-b133/MaxMusic.apk",
+        apkLabel: "Download APK · 7.9 MB",
+        web: "https://thegolfsentuary.onrender.com/",
+        webLabel: "Open on PC",
         repo: "https://github.com/amitvalmiki123/TheGolfSentuary",
-        web: "https://github.com/amitvalmiki123/TheGolfSentuary/releases/tag/v1.0.0-b133",
       },
     },
     {
       name: "Max-BTGamepad",
       slug: "btgamepad",
       tagline: "Pair a Bluetooth controller and watch every button press in the browser.",
-      meta: "Web app · HTML + JavaScript · Gamepad API",
+      meta: "Android APK · 26 MB · v1.0.1",
       icon: null,
       description:
         "A lightweight controller test bench that runs entirely in the browser. Connect a Bluetooth gamepad, see live button and axis state, and confirm mapping before you ship a game or an emulator build.",
@@ -267,6 +306,10 @@ window.MAX_DATA = {
         "No install, no dependencies",
       ],
       links: {
+        apk: "https://github.com/amitvalmiki123/Max-BTGampad-/releases/download/v1.0.1/GamePadPro-v1.0.1.apk",
+        apkLabel: "Download APK · 26 MB",
+        web: "https://github.com/amitvalmiki123/Max-BTGampad-/releases/tag/v1.0.1",
+        webLabel: "Release notes",
         repo: "https://github.com/amitvalmiki123/Max-BTGampad-",
       },
     },
